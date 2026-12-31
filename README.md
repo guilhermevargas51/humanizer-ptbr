@@ -1,5 +1,7 @@
 # humanizer-ptbr
 
+![Um parágrafo com cara de IA todo riscado; sobra só a frase "a entrega foi adiada para 12/03", marcada em amarelo](assets/capa.png)
+
 [![testes](https://github.com/guilhermevargas51/humanizer-ptbr/actions/workflows/testes.yml/badge.svg)](https://github.com/guilhermevargas51/humanizer-ptbr/actions/workflows/testes.yml)
 [![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 
