@@ -7,6 +7,10 @@ Skill para o Claude Code que tira a cara de IA de textos em português do Brasil
 que o texto diz. Serve para e-mail, ofício, recurso, WhatsApp, post, roteiro, legenda, livro
 e documentação.
 
+*English: a Claude Code skill that removes AI writing patterns from Brazilian Portuguese text
+without changing what it says. For English text, see
+[blader/humanizer](https://github.com/blader/humanizer).*
+
 **Antes**
 
 > Ótima pergunta! Vale ressaltar que a entrega foi adiada para 12/03, garantindo mais
@@ -41,7 +45,7 @@ git clone https://github.com/guilhermevargas51/humanizer-ptbr "$HOME\.claude\ski
 ```
 
 Se já existir uma pasta `humanizer` ali, mova a antiga antes. O script de conferência pede
-Python 3 e não instala mais nada.
+Python 3 e não instala mais nada. Para atualizar, rode `git pull` dentro da pasta.
 
 ## Usar
 
@@ -95,6 +99,10 @@ Gabriel Freitas em [freitasbtw/brazilian-humanizer](https://github.com/freitasbt
 os dois com licença MIT, e do guia
 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), da Wikipédia.
 
-Achou um sinal que falta ou um exemplo ruim? Abra uma issue com o trecho.
+## Contribuir
+
+Achou um sinal que falta ou um exemplo ruim? Abra uma
+[issue](https://github.com/guilhermevargas51/humanizer-ptbr/issues/new/choose) com o trecho. O
+[guia](CONTRIBUTING.md) é curto, e as mudanças ficam no [histórico](CHANGELOG.md).
 
 Licença [MIT](LICENSE).
