@@ -49,6 +49,18 @@ class Olhar(unittest.TestCase):
     def test_um_travessao_so_nao_acusa(self):
         self.assertEqual(self.olhar("Eu ia dizer sim — aí vi o valor do sinal."), "")
 
+    def test_oficial_bloqueia_informal(self):
+        bloq, _ = conferir("Oi, a gente manda o documento pra você amanhã!", oficial=True)
+        self.assertTrue(any("informal em texto oficial" in b for b in bloq), bloq)
+
+    def test_sem_oficial_informal_passa(self):
+        bloq, _ = conferir("Oi, a gente manda o documento pra você amanhã!")
+        self.assertEqual(bloq, [])
+
+    def test_oficial_limpo_passa_e_sigla_nao_e_giria(self):
+        bloq, _ = conferir("Solicito a Vossa Senhoria cópia do processo remetido ao RS até 10 de março.", oficial=True)
+        self.assertEqual(bloq, [])
+
     def test_dentro_de_citacao_nao_acusa(self):
         self.assertEqual(self.olhar('Ele escreveu: "Vale ressaltar que o utilizador concorda."'), "")
 

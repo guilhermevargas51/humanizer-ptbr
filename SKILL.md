@@ -10,7 +10,7 @@ description: >
   Não usar em citação, texto de lei, transcrição fiel ou tradução literal.
 license: MIT
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # Humanizer
@@ -52,11 +52,33 @@ as regras de estilo daqui, inclusive a do travessão. Fato da amostra não entra
 
 | Gênero | Tom |
 |---|---|
-| Ofício, requerimento, recurso, jurídico | formal, seco e exato; "trata-se", "requer-se" e voz passiva são normais |
+| Ofício, e-mail de órgão público, requerimento, recurso, jurídico | **modo oficial**, abaixo |
 | Aviso, atendimento, documentação | claro, frase direta, ação na frente |
 | E-mail e mensagem pessoal | o nome do que a outra pessoa fez ou precisa; calor sem fórmula |
 | Opinião, post, relato | mantém humor, dúvida, irritação e desvio do autor |
 | Roteiro, legenda, livro, LinkedIn, README | ler `referencias/formatos.md` |
+
+### Modo oficial
+
+Liga sozinho quando o texto sai de órgão público ou vai para juiz, delegado, promotor,
+chefia, secretaria, banca ou outra autoridade. Vale também para o e-mail. **Aqui
+humanizar é deixar claro e direto, nunca informal.** Este modo vence a seção 3, a
+amostra de voz e o jeito como a pessoa fez o pedido no chat.
+
+- **Proibido:** gíria, "pra", "tá", "a gente", "você", "só que", emoji, exclamação, piada,
+  abreviação de conversa, "Oi", "Att.", "Abraços", opinião ou emoção de quem assina.
+- **Não mexer:** tratamento, vocativo, fecho, estrutura, numeração, data, citação de lei,
+  marcador entre colchetes. Se veio de skill de redação oficial, a forma dela vale.
+- **Fazer:** pedido ou informação na primeira frase ("Solicito", "Informo", "Encaminho");
+  terceira pessoa com "Vossa Excelência" ou "Vossa Senhoria"; prazo e documento exatos.
+- **Cortar:** "venho por meio deste", "cumpre-me informar", "tenho a honra", "votos de
+  elevada estima e consideração", salvo se o modelo do órgão exigir.
+- **Fecho:** "Respeitosamente," para superior hierárquico; "Atenciosamente," nos demais.
+- Ligue frases com "porém", "porque", "por isso", "em razão de". Voz passiva é normal.
+- Dado de pessoa ou de processo não se pede nem se inventa: use marcador, `[NOME]`.
+
+Antes de entregar, rode o conferidor com `--oficial`: ele bloqueia palavra informal.
+Base: Manual de Redação da Presidência da República, 3ª edição.
 
 ## 3. Como reescrever
 
@@ -115,7 +137,8 @@ Com terminal, e sempre que houver número, citação ou texto oficial:
 `python -X utf8 <pasta da skill>/scripts/conferir.py novo.txt --original antigo.txt`
 
 Ele acusa citação ou número que sumiu ou apareceu, caractere invisível, sobra de
-chatbot e os sinais que dá para achar por palavra. **BLOQUEIO** se resolve antes de
+chatbot e os sinais que dá para achar por palavra. Em ofício e e-mail de órgão
+público, acrescente `--oficial`. **BLOQUEIO** se resolve antes de
 entregar. **OLHAR** é aviso: decida pelo sentido. O script não vê ritmo, moral no fim
 nem frase genérica; isso é leitura.
 

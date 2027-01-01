@@ -13,6 +13,12 @@ INVISIVEIS = {"\u200b": "espaço de largura zero", "\u200c": "ZWNJ", "\u2060": "
               "\ufeff": "BOM no meio do texto", "\u00ad": "hífen oculto"}
 SOBRA = r"\[cite:[^\]]*\]|turn\d+search\d+|oaicite|como (?:um )?modelo de linguagem|[óo]tima pergunta!|" \
         r"espero ter ajudado|voc[êe] tem toda (?:a )?raz[ãa]o!"
+# Só com --oficial: não cabe em ofício nem em e-mail de órgão público.
+INFORMAL = (r"\b(?:pra|pras|pro|pros|tá|tô|né|vc|vcs|pq|blz|obg|oi|olá|você|vocês|a gente|só que|"
+            r"beleza|valeu|galera|abraços?|beijos?|beijão|kkk+|rs(?:rs)*)\b|\batt\b\.?|[\U0001F300-\U0001FAFF\u2600-\u27BF]|!")
+FORMULA = (r"venho por meio dest[ea]|cumpre-me informar|tenho a honra|tenho o prazer|elevada estima|"
+           r"dign[íi]ssim[oa]|ilustr[íi]ssim[oa]|\bilm[oa]\b")
+
 OLHAR = [
     ("não apenas X, mas Y", r"\bn[ãa]o (?:é |se trata )?(?:apenas|só|somente)\b[^.!?\n]{0,120}?(?:\bmas\b|, é\b|\. É\b)", 1),
     ("aquecimento", r"\b(?:vale (?:ressaltar|destacar|lembrar)|é importante (?:destacar|ressaltar|notar)|cabe (?:notar|ressaltar)|vamos mergulhar|temos o prazer de)\b", 1),
@@ -61,7 +67,7 @@ def frases_curtas(t):
     return saida
 
 
-def conferir(novo, original=None):
+def conferir(novo, original=None, oficial=False):
     bloq, olhar = [], []
     for c, nome in INVISIVEIS.items():
         if c in novo:
@@ -85,6 +91,12 @@ def conferir(novo, original=None):
         achou = [m.group(0).strip() for m in re.finditer(rx, sem_cit, flags=re.I)]
         if len(achou) >= minimo:
             olhar.append(f"{nome} ({len(achou)}x): " + " | ".join(x[:60] for x in achou[:4]))
+    if oficial:
+        for m in re.finditer(INFORMAL, sem_cit, flags=re.I):
+            # sigla em maiúsculas (RS, PRO) não é gíria
+            if not (m.group(0).isalpha() and m.group(0).isupper()):
+                bloq.append(f"informal em texto oficial: {m.group(0)}")
+        olhar += [f"fórmula antiga: {m.group(0)}" for m in re.finditer(FORMULA, sem_cit, flags=re.I)]
     olhar += [f"frases minúsculas em série: {s[:90]}" for s in frases_curtas(sem_cit)]
     return bloq, olhar
 
@@ -95,7 +107,7 @@ def main():
         print(__doc__)
         return 2
     orig = ler(a[a.index("--original") + 1]) if "--original" in a else None
-    bloq, olhar = conferir(ler(a[0]), orig)
+    bloq, olhar = conferir(ler(a[0]), orig, "--oficial" in a)
     for x in bloq:
         print("BLOQUEIO ", x)
     for x in olhar:

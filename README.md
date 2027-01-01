@@ -29,6 +29,8 @@ without changing what it says. For English text, see
 - Cobre problemas do português: tradução literal do inglês, português de Portugal no meio do
   texto, gerúndio vazio, conector de redação do ENEM.
 - Ajusta o tom ao gênero. Ofício continua formal, conversa continua conversa.
+- Tem modo oficial para ofício e e-mail de órgão público, com base no Manual de Redação da
+  Presidência da República.
 - Copia o jeito de quem escreve, se você mandar uma amostra.
 - Confere o resultado com um script que barra citação ou número diferente do original.
 
@@ -65,6 +67,9 @@ Para conferir um texto à mão:
 ```bash
 python -X utf8 scripts/conferir.py novo.txt --original antigo.txt
 ```
+
+Em ofício ou e-mail de órgão público, acrescente `--oficial`. O script passa a bloquear gíria,
+emoji, exclamação e abreviação de conversa.
 
 ```
 BLOQUEIO  sobra de chatbot: Ótima pergunta!

@@ -11,6 +11,10 @@ Por cima das regras gerais, nunca contra a seção 1 da skill (o que não pode m
 - **Ofício, requerimento e recurso:** formal e exato. Estrutura, fundamento, numeração e
   pedido ficam. Corte só enfeite ("vem, mui respeitosamente", "outrossim" repetido) quando
   não for exigência do modelo. Artigo e trecho de edital são citação.
+  Se o texto veio de skill de redação oficial, a forma dela vale: não mexa em tratamento,
+  vocativo, fecho, numeração, datas, marcadores entre colchetes nem citação de lei.
+- **E-mail de trabalho no serviço público:** assunto específico, vocativo "Senhor + cargo",
+  pedido na primeira frase, prazo claro, fecho "Atenciosamente,". Sem "Att." nem emoji.
 - **Post de opinião e LinkedIn:** comece pelo fato, erro ou número real. Corte a lição
   pronta e a pergunta para gerar comentário.
 - **Resposta em rede social:** curta, responde ao que a pessoa disse, sem elogio de

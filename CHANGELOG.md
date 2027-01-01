@@ -1,5 +1,12 @@
 # Histórico
 
+## 4.1.0 (01/01/2027)
+
+- Modo oficial para ofício e e-mail de órgão público: claro e direto, nunca informal. Segue o
+  Manual de Redação da Presidência da República, 3ª edição.
+- `conferir.py --oficial` bloqueia palavra informal, emoji e exclamação, e aponta fórmula antiga.
+- Regra de e-mail de trabalho no serviço público em `referencias/formatos.md`.
+
 ## 4.0.0 (31/12/2026)
 
 Primeira versão pública. A numeração começa em 4 porque houve versões de uso próprio antes.
